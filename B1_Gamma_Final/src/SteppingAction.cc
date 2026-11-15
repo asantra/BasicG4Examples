@@ -217,6 +217,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
             analysisManager->FillNtupleDColumn(0,9,dir.y());
             analysisManager->FillNtupleDColumn(0,10,dir.z());
 
+            analysisManager->FillH1(0,boundaryEnergy);
+
             analysisManager->AddNtupleRow(0);
         }
 

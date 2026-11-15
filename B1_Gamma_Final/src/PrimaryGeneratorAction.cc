@@ -62,11 +62,12 @@ namespace B1
 
     auto particleTable = G4ParticleTable::GetParticleTable();
 
-    fGammaGun->SetParticleDefinition(particleTable->FindParticle("gamma"));
+    // fGammaGun->SetParticleDefinition(particleTable->FindParticle("gamma"));
     
     //fGammaGun->SetParticleDefinition(particleTable->FindParticle("neutron"));
     // G4int myPDG = 2112;
 
+    fGammaGun->SetParticleDefinition(particleTable->FindParticle("muon"));
 
     fStartEventID = 0;
 
@@ -241,7 +242,8 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* event)
 
   fGammaGun->SetParticlePosition(pos1);
   fGammaGun->SetParticleMomentumDirection(dir1);
-  fGammaGun->SetParticleEnergy(gammaEnergy * MeV);
+  // fGammaGun->SetParticleEnergy(gammaEnergy * MeV); // for gamma
+  fGammaGun->SetParticleEnergy(gammaEnergy * GeV); // for muon
   // fGammaGun->SetParticleEnergy(500 * keV);
 
   fGammaGun->GeneratePrimaryVertex(event);
@@ -250,7 +252,8 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* event)
    auto analysisManager =
         G4AnalysisManager::Instance();
       
-  G4int myPDG = 22;
+  G4int myPDG = 13; // muon
+  
   //G4int myPDG = 2112;
   /*
   analysisManager->FillNtupleDColumn(6, 0, rootEntry);
