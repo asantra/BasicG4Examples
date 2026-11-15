@@ -67,7 +67,7 @@ namespace B1
     //fGammaGun->SetParticleDefinition(particleTable->FindParticle("neutron"));
     // G4int myPDG = 2112;
 
-    fGammaGun->SetParticleDefinition(particleTable->FindParticle("muon"));
+    fGammaGun->SetParticleDefinition(particleTable->FindParticle("mu-"));
 
     fStartEventID = 0;
 
