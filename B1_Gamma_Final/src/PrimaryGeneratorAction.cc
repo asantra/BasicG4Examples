@@ -67,7 +67,7 @@ namespace B1
     //fGammaGun->SetParticleDefinition(particleTable->FindParticle("neutron"));
     // G4int myPDG = 2112;
 
-    fGammaGun->SetParticleDefinition(particleTable->FindParticle("mu-"));
+    fGammaGun->SetParticleDefinition(particleTable->FindParticle("mu+"));
 
     fStartEventID = 0;
 
@@ -252,7 +252,7 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* event)
    auto analysisManager =
         G4AnalysisManager::Instance();
       
-  G4int myPDG = 13; // muon
+  G4int myPDG = -13; // muon
   
   //G4int myPDG = 2112;
   /*
