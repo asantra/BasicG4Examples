@@ -101,11 +101,15 @@ int main(int argc, char** argv)
   // TFile f("/Users/arkasantra/geant4-11.4.1/examples/basic/B1_With_Gamma_pos/TotalNeutronFlux_815m.root");
   // TH1D* h = (TH1D*)f.Get("histTotalNeutronFlux");
 
+  // neutron spectrum, up to 10 KeV, for thermal neutrons
+  TFile f("/home/arka.santra/ForSnehanjana/JUSL_thermal_flux.root");
+  TH1D* h = (TH1D*)f.Get("h_dphidE");
+
 
   // muon spectrum
-  TFile f("/home/arka.santra/ForSnehanjana/preliminaryHistograms_Muons_NoShielding3.root");
-  // TFile f("/Users/arkasantra/geant4-11.4.1/examples/basic/B1_With_Gamma_pos/TotalNeutronFlux_815m.root");
-  TH1D* h = (TH1D*)f.Get("histEnergy");
+  // TFile f("/home/arka.santra/ForSnehanjana/preliminaryHistograms_Muons_NoShielding3.root");
+  // // TFile f("/Users/arkasantra/geant4-11.4.1/examples/basic/B1_With_Gamma_pos/TotalNeutronFlux_815m.root");
+  // TH1D* h = (TH1D*)f.Get("histEnergy");
   
   std::vector<double> E, CDF;
   double sum = 0.0;
