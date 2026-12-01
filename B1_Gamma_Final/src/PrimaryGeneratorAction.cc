@@ -243,7 +243,8 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* event)
   fGammaGun->SetParticlePosition(pos1);
   fGammaGun->SetParticleMomentumDirection(dir1);
   // fGammaGun->SetParticleEnergy(gammaEnergy * MeV); // for gamma
-  fGammaGun->SetParticleEnergy(gammaEnergy * GeV); // for muon
+  // fGammaGun->SetParticleEnergy(gammaEnergy * GeV); // for muon
+  fGammaGun->SetParticleEnergy(gammaEnergy * MeV); // for thermal neutron
   // fGammaGun->SetParticleEnergy(500 * keV);
 
   fGammaGun->GeneratePrimaryVertex(event);

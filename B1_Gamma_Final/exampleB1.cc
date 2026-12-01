@@ -102,7 +102,8 @@ int main(int argc, char** argv)
   // TH1D* h = (TH1D*)f.Get("histTotalNeutronFlux");
 
   // neutron spectrum, up to 10 KeV, for thermal neutrons
-  TFile f("/home/arka.santra/ForSnehanjana/JUSL_thermal_flux.root");
+  // TFile f("/home/arka.santra/ForSnehanjana/JUSL_thermal_flux.root");
+  TFile f("/home/arka.santra/ForSnehanjana/JUSL_underground_neutron.root");
   TH1D* h = (TH1D*)f.Get("h_dphidE");
 
 
@@ -111,20 +112,41 @@ int main(int argc, char** argv)
   // // TFile f("/Users/arkasantra/geant4-11.4.1/examples/basic/B1_With_Gamma_pos/TotalNeutronFlux_815m.root");
   // TH1D* h = (TH1D*)f.Get("histEnergy");
   
+  // std::vector<double> E, CDF;
+  // double sum = 0.0;
+  // for (int i = 1; i <= h->GetNbinsX(); i++)
+  // {
+  //   double w = h->GetBinContent(i);
+  //   if (w <= 0) continue;
+
+  //   E.push_back(h->GetBinCenter(i));
+  //   sum += w;
+  //   CDF.push_back(sum);
+
+  // }
+  // for (auto &x : CDF)
+  //   x /= sum;
+
+
+
+  bool isDifferential = true;   // true: histogram is dPhi/dE (per unit energy); false: flux per bin
+  bool logBins        = true;   // true: logarithmic bins; false: linear bins
+
   std::vector<double> E, CDF;
   double sum = 0.0;
   for (int i = 1; i <= h->GetNbinsX(); i++)
   {
     double w = h->GetBinContent(i);
     if (w <= 0) continue;
-
-    E.push_back(h->GetBinCenter(i));
+    double width = h->GetBinWidth(i);
+    double lo = h->GetBinLowEdge(i), hi = lo + width;
+    if (isDifferential) w *= width;                                // probability = integral over the bin
+    E.push_back((logBins && lo > 0) ? std::sqrt(lo * hi) : h->GetBinCenter(i));
     sum += w;
     CDF.push_back(sum);
-
   }
-  for (auto &x : CDF)
-    x /= sum;
+  for (auto &x : CDF) x /= sum;
+
   f.Close();
 
   runManager->SetUserInitialization(new ActionInitialization(E, CDF));
