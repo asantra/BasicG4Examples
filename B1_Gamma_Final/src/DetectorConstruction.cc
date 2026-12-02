@@ -167,7 +167,16 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   G4double thetamax = 180 * deg;
 
   // G4Material* detector_mat = nist -> FindOrBuildMaterial("G4_CESIUM_IODIDE");
-  G4Material* detector_mat = nist -> FindOrBuildMaterial("G4_Galactic"); // use the vacuum material for the detector volume
+  // G4Material* detector_mat = nist -> FindOrBuildMaterial("G4_Galactic"); // use the vacuum material for the detector volume
+  
+  // LiAlO2
+  G4Element* elLi = nist->FindOrBuildElement("Li");
+  G4Element* elAl = nist->FindOrBuildElement("Al");
+  G4Element* elO  = nist->FindOrBuildElement("O");
+  auto detector_mat = new G4Material("LiAlO2", 2.615 * g / cm3, 3);
+  detector_mat->AddElementByNumberOfAtoms(elLi, 1);
+  detector_mat->AddElementByNumberOfAtoms(elAl, 1);
+  detector_mat->AddElementByNumberOfAtoms(elO, 2);
 
   auto detector = new G4Sphere("Detector", rmin, rmax, phimin, phimax, thetamin, thetamax);
   auto logicDetector = new G4LogicalVolume(detector, detector_mat, "Detector");
