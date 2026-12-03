@@ -103,8 +103,11 @@ int main(int argc, char** argv)
 
   // neutron spectrum, up to 10 KeV, for thermal neutrons
   // TFile f("/home/arka.santra/ForSnehanjana/JUSL_thermal_flux.root");
-  TFile f("/home/arka.santra/ForSnehanjana/JUSL_underground_neutron.root");
-  TH1D* h = (TH1D*)f.Get("h_dphidE");
+  // TFile f("/home/arka.santra/ForSnehanjana/JUSL_underground_neutron_upto15p8MeV.root"); // this is from Chatterjee 2026 paper
+  // TH1D* h = (TH1D*)f.Get("h_dphidE");
+
+  TFile f("/home/arka.santra/ForSnehanjana/NeutronFlux_JUSL_stitched.root"); // this is from Chatterjee 2026 paper
+  TH1D* h = (TH1D*)f.Get("hFluxCombined");
 
 
   // muon spectrum
